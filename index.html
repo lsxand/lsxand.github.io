@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <script src="./js/cards.js" defer></script>
+    <script src="./js/projects.js" defer></script>
     <script src="./js/languages.js" defer></script>
     <script src="./js/burger_menu.js" defer></script>
     <link rel="stylesheet" href="./style.css">
@@ -21,73 +21,94 @@
 <body class="orbitron">
     <header>
         <div class="logo"><a href="#hero"><span>LS</span>_</a></div>
-        <!-- <img src="./assets/en_flag.svg" alt="english flag" class="header_img" id="flag_phone"> -->
+        <img src="./assets/en_flag.svg" alt="Switch to English" class="header_img lang-flag" id="flag_phone" role="button" tabindex="0">
         <nav>
             <div class="phone_nav">
-                <img src="./assets/menu_code_icon.svg" alt="Open menu" class="header_img" id="burger_btn">
+                <img src="./assets/menu_code_icon.svg" alt="Ouvrir le menu" data-i18n-alt="burger_alt" class="header_img" id="burger_btn">
                 <ul class="nav-links" id="nav_links">
-                    <li><a href="#hero" class="home neon-cyan/" id="home">Accueil/</a></li>
-                    <li><a href="#about" id="nav_about">À_propos/</a></li>
-                    <li><a href="#projects" id="nav_projects">Projets/</a></li>
-                    <li><a href="#path" id="nav_path">Parcours/</a></li>
-                    <li><a href="#skills" id="nav_skills">Compétences/</a></li>
+                    <li><a href="#hero" class="home neon-cyan/" data-i18n="nav_home">Accueil/</a></li>
+                    <li><a href="#about" data-i18n="nav_about">À_propos/</a></li>
+                    <li><a href="#projects" data-i18n="nav_projects">Projets/</a></li>
+                    <li><a href="#path" data-i18n="nav_path">Parcours/</a></li>
+                    <li><a href="#skills" data-i18n="nav_skills">Compétences/</a></li>
                     <li><a href="#contact">Contact/</a></li>
                 </ul>
             </div>
             <div class="desktop_nav">
-                <a href="#hero" class="home neon-cyan/" id="home">Accueil/</a>
-                <a href="#about" id="nav_about">À_propos/</a>
-                <a href="#projects" id="nav_projects">Projets/</a>
-                <a href="#path" id="nav_path">Parcours/</a>
-                <a href="#skills" id="nav_skills">Compétences/</a>
+                <a href="#hero" class="home neon-cyan/" data-i18n="nav_home">Accueil/</a>
+                <a href="#about" data-i18n="nav_about">À_propos/</a>
+                <a href="#projects" data-i18n="nav_projects">Projets/</a>
+                <a href="#path" data-i18n="nav_path">Parcours/</a>
+                <a href="#skills" data-i18n="nav_skills">Compétences/</a>
                 <a href="#contact">Contact/</a>
             </div>
-            <!-- <img src="./assets/en_flag.svg" alt="english flag" id="flag_desktop"> -->
+            <img src="./assets/en_flag.svg" alt="Switch to English" class="lang-flag" id="flag_desktop" role="button" tabindex="0">
 
         </nav>
     </header>
     <section id="hero">
         <div>
             <div class="hero-version neon-cyan cyan">sys.init // portfolio_v1.0</div>
-            <h1 class="neon-white" id="h1">Futur Ingénieur <br> DevOps/Cloud | IA</h1>
+            <h1 class="neon-white" data-i18n="h1">Futur Ingénieur <br> DevOps/Cloud | IA</h1>
             <h2 class="full-name neon-magenta ">Lucas Sand</h2>
-            <p id="intro_paragraph">
+            <p data-i18n="intro_paragraph">
                 <span class="green">Curieux</span>, polyvalent et <span class="green">passionné</span> par les nouvelles
                 technologies, j’aime apprendre, expérimenter et
                 relever de <span class="green">nouveaux défis</span>. Étudiant en Pré-MSc à Epitech, je m’investis avec
                 enthousiasme dans mes
                 projets et apprécie particulièrement la richesse du travail en équipe.
             </p>
-            <p id="contact_btn_paragraph"> Un projet, une idée, une opportunité ? <a href='#contact'
+            <p data-i18n="contact_btn_paragraph"> Un projet, une idée, une opportunité ? <a href='#contact'
                     class='cyan neon-cyan  contact-btn' id='contact-me-btn'>contactez-moi !</a>
             </p>
         </div>
         <div>
+            <aside class="alt-card" aria-labelledby="alt-title">
+                <p class="alt-bar" aria-hidden="true">
+                    <span class="term-dots"><i></i><i></i><i></i></span>
+                    <span class="alt-file">alternance.yml</span>
+                </p>
+                <h3 class="alt-title" id="alt-title" data-i18n="alt_title"># Recherche alternance</h3>
+                <dl class="alt-conf">
+                    <dt data-i18n="alt_status_key">statut</dt>
+                    <dd><span class="alt-status" data-i18n="alt_status">en recherche</span></dd>
+
+                    <dt data-i18n="alt_start_key">début</dt>
+                    <dd class="alt-start" data-i18n="alt_start">janvier 2027</dd>
+
+                    <dt data-i18n="alt_field_key">domaine</dt>
+                    <dd data-i18n="alt_field">DevOps · Cloud · Développement</dd>
+
+                    <dt data-i18n="alt_duration_key">durée</dt>
+                    <dd data-i18n="alt_duration"><strong class="alt-big">33</strong> mois</dd>
+
+                    <dt data-i18n="alt_rhythm_key">rythme</dt>
+                    <dd>
+                        <span data-i18n="alt_rhythm">2 semaines école / 4 semaines entreprise</span>
+                        <span class="alt-rhythm" aria-hidden="true">
+                            <span class="alt-rhythm-school" data-i18n="alt_school">école</span><span
+                                class="alt-rhythm-company" data-i18n="alt_company">entreprise</span>
+                        </span>
+                    </dd>
+                </dl>
+            </aside>
             <a href="./assets/CV.pdf" download="LUCAS_SAND_CV.pdf" class="cyan neon-cyan contact-btn"
-                id="cv_download">Télécharger mon
+                data-i18n="cv_download">Télécharger mon
                 CV</a>
-            <div class="alternance-card">
-                <h3 class="neon-white white">Recherche alternance dès <strong class="neon-green green">janvier
-                        2027</strong></h3>
-                <p><span class="cyan">> Domaine</span> <br> DevOps - Cloud - Développement</p>
-                <p><span class="cyan">> Durée</span> <br> <strong class="alternance-duration">33</strong> mois</p>
-                <p><span class="cyan">> Rythme</span> <br> 2 semaines école / 4 semaines
-                    entreprise</p>
-            </div>
         </div>
     </section>
 
 
 
     <section id="about">
-        <h2 class="white neon-white" id="title_about">À_propos/</h2>
+        <h2 class="white neon-white" data-i18n="title_about">À_propos/</h2>
         <div class="about-pp">
             <div class="img-container">
-                <img src="./assets/PHOTOS LUCAS nb 47x60.jpg" alt="Portrait de Lucas Sand">
+                <img src="./assets/PHOTOS LUCAS nb 47x60.jpg" alt="Portrait de Lucas Sand" data-i18n-alt="portrait_alt">
             </div>
             <div class="professional-goal">
-                <h3 class="neon-cyan" id="title_goal_exe">objectif_professionnel.exe</h3>
-                <p id="professional_goal_paragraph">Passionné par l’informatique, les nouvelles technologies et la
+                <h3 class="neon-cyan" data-i18n="title_goal_exe">objectif_professionnel.exe</h3>
+                <p data-i18n="professional_goal_paragraph">Passionné par l’informatique, les nouvelles technologies et la
                     programmation, j’ai obtenu un titre
                     professionnel de Développeur Web et Web Mobile à l’IMTS de Dinard, qui m’a permis d’acquérir de
                     solides bases techniques et de développer mes compétences à travers différents projets concrets.
@@ -104,66 +125,185 @@
     </section>
 
     <section id="projects">
-        <h2 class="white neon-white" id="h2_projects">Projets</h2>
+        <h2 class="white neon-white" data-i18n="h2_projects">Projets/</h2>
 
-        <ul>
-            <li class="lf" data-project="job-board">
-                <a href="https://github.com/EpitechMscProPromo2029/T-WEB-501-REN-5-1-job_board-1" target="_blank">
-                    <p>drwxr-xr-x 1 LS guest 4096 4096 Oct 10 <span>job_board/</span></p>
-                </a>
-            </li>
-            <li class="lf" data-project="oummakids">
-                <a href="https://oummakids.com/" target="_blank">
-                    <p>drwxr-xr-x 1 LS guest 4096 4096 May 16 <span>oummakids/</span></p>
-                </a>
-            </li>
-            <li class="lf" data-project="vet-emergency">
-                <a href="https://urgence-veterinaire-mulhouse.fr/" target="_blank">
-                    <p>drwxr-xr-x 1 LS guest 4096 4096 Apr 05 <span>vet_emergency/</span></p>
-                </a>
-            </li>
-        </ul>
+        <div class="term">
+            <div class="term-bar">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title">lucas@portfolio: ~/projets</span>
+                <span class="term-pid" aria-hidden="true">TTY1</span>
+            </div>
 
-        <article class="project-card" id="card-job-board">
-            <h3 class="green neon-green">Job Board</h3>
-            <img src="./assets/job-board.svg" alt="Aperçu du projet job_board">
-            <p id="job_board_card_paragraph">Développement d’une plateforme de recrutement permettant aux candidats de
-                consulter les offres d’emploi et d’y postuler.
-                Projet réalisé dans le cadre d'un projet Epitech.</p>
-            <a href="https://github.com/EpitechMscProPromo2029/T-WEB-501-REN-5-1-job_board-1"
-                class="contact-btn cyan neon-cyan" target="_blank" id="see_job_board_btn">Voir le projet</a>
-        </article>
+            <p class="term-cmd" aria-hidden="true">
+                <span class="green">lucas@portfolio</span>:<span class="cyan">~/projets</span>$ ls -la<span class="term-caret"></span>
+            </p>
 
-        <article class="project-card" id="card-oummakids">
-            <h3 class="green neon-green">Oummakids</h3>
-            <img src="./assets/oummakids.svg" alt="Aperçu du projet oummakids">
-            <p id="oummakids_card_paragraph">Conception et développement d’une API REST dans le cadre du projet
-                Oummakids, une plateforme de baby-sitting, lors d’un stage de développement back-end. L’application
-                intègre notamment un système de paiement et une messagerie instantanée.</p>
-            <a href="https://oummakids.com/" class="contact-btn cyan neon-cyan" target="_blank"
-                id="see_oummakids_btn">Voir le projet</a>
-        </article>
+            <div class="term-body">
+                <ul class="term-list" role="tablist" aria-label="Projets" data-i18n-aria-label="projects_label" aria-orientation="vertical">
+                    <li class="term-total" role="presentation" aria-hidden="true">total 5</li>
+                    <li role="presentation">
+                        <button role="tab" id="tab-job-board" aria-controls="panel-job-board" aria-selected="true"
+                            data-name="job_board">
+                            <span class="perm">drwxr-xr-x</span><span class="date">Oct 10</span><span
+                                class="name">job_board/</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button role="tab" id="tab-oummakids" aria-controls="panel-oummakids" aria-selected="false"
+                            tabindex="-1" data-name="oummakids">
+                            <span class="perm">drwxr-xr-x</span><span class="date">May 16</span><span
+                                class="name">oummakids/</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button role="tab" id="tab-vet-emergency" aria-controls="panel-vet-emergency"
+                            aria-selected="false" tabindex="-1" data-name="vet_emergency">
+                            <span class="perm">drwxr-xr-x</span><span class="date">Apr 05</span><span
+                                class="name">vet_emergency/</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button role="tab" id="tab-realms-end" aria-controls="panel-realms-end" aria-selected="false"
+                            tabindex="-1" data-name="2D_GAME">
+                            <span class="perm">drwxr-xr-x</span><span class="date">Nov 22</span><span
+                                class="name">2D_GAME/</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button role="tab" id="tab-popeye" aria-controls="panel-popeye" aria-selected="false"
+                            tabindex="-1" data-name="Popeye">
+                            <span class="perm">drwxr-xr-x</span><span class="date">Dec 04</span><span
+                                class="name">Popeye/</span>
+                        </button>
+                    </li>
+                </ul>
 
-        <article class="project-card" id="card-vet-emergency">
-            <h3 class="green neon-green">Vet Emergency</h3>
-            <img src="./assets/vet-favicon.png" alt="Aperçu du projet vet_emergency" style="object-fit: contain;">
-            <p id="vet_card_paragraph">Réalisation d’un site vitrine pour un vétérinaire urgentiste, à sa demande, afin
-                de développer sa présence en ligne. </p>
-            <a href="https://urgence-veterinaire-mulhouse.fr/" class="contact-btn cyan neon-cyan" target="_blank"
-                id="see_vet_btn">Voir
-                le projet</a>
-        </article>
+                <div class="term-panels">
+                    <article class="term-panel" role="tabpanel" id="panel-job-board" aria-labelledby="tab-job-board">
+                        <div class="panel-media"><img src="./assets/job-board.svg" alt="Aperçu du projet job_board" data-i18n-alt="job_board_alt"></div>
+                        <h3 class="green neon-green">Job Board</h3>
+                        <p class="panel-meta" data-i18n="job_board_meta">// projet école · Epitech</p>
+                        <p class="panel-cmd">$ cat README.md</p>
+                        <div class="panel-desc">
+                            <p data-i18n="job_board_card_paragraph">Développement d’une plateforme de recrutement permettant aux candidats de consulter les
+                                offres d’emploi et d’y postuler. Projet réalisé dans le cadre du cursus Epitech.</p>
+                        </div>
+                        <p class="panel-cmd">$ cat stack.txt</p>
+                        <ul class="panel-stack">
+                            <li>PHP</li><li>Symfony</li><li>Twig</li><li>PostgreSQL</li><li>Docker</li>
+                        </ul>
+                        <a href="https://github.com/EpitechMscProPromo2029/T-WEB-501-REN-5-1-job_board-1"
+                            class="contact-btn cyan panel-open" target="_blank"
+                            aria-label="Voir le projet Job Board (nouvel onglet)" data-i18n-aria-label="job_board_link"
+                            data-i18n="see_project">./Voir le projet -&gt;</a>
+                    </article>
+
+                    <article class="term-panel" role="tabpanel" id="panel-oummakids" aria-labelledby="tab-oummakids"
+                        hidden>
+                        <div class="panel-media"><img src="./assets/oummakids.svg" alt="Aperçu du projet oummakids" data-i18n-alt="oummakids_alt"></div>
+                        <h3 class="green neon-green">Oummakids</h3>
+                        <p class="panel-meta" data-i18n="oummakids_meta">// stage · développement back-end</p>
+                        <p class="panel-cmd">$ cat README.md</p>
+                        <div class="panel-desc">
+                            <p data-i18n="oummakids_card_paragraph">Conception et développement d’une API REST dans le cadre du projet Oummakids, une
+                                plateforme de baby-sitting, lors d’un stage de développement back-end. L’application
+                                intègre notamment un système de paiement et une messagerie instantanée.</p>
+                        </div>
+                        <p class="panel-cmd">$ cat stack.txt</p>
+                        <ul class="panel-stack">
+                            <li>TypeScript</li><li>Express</li><li>Prisma</li><li>MySQL</li><li>Socket.io</li><li>Stripe</li><li>Docker</li>
+                        </ul>
+                        <a href="https://oummakids.com/" class="contact-btn cyan panel-open"
+                            target="_blank"
+                            aria-label="Voir le projet Oummakids (nouvel onglet)" data-i18n-aria-label="oummakids_link"
+                            data-i18n="see_project">./Voir le projet -&gt;</a>
+                    </article>
+
+                    <article class="term-panel" role="tabpanel" id="panel-vet-emergency"
+                        aria-labelledby="tab-vet-emergency" hidden>
+                        <div class="panel-media"><img src="./assets/vet-emergency.svg"
+                                alt="Aperçu du projet vet_emergency" data-i18n-alt="vet_alt"></div>
+                        <h3 class="green neon-green">Vet Emergency</h3>
+                        <p class="panel-meta" data-i18n="vet_meta">// client · site vitrine</p>
+                        <p class="panel-cmd">$ cat README.md</p>
+                        <div class="panel-desc">
+                            <p data-i18n="vet_card_paragraph">Réalisation d’un site vitrine pour un vétérinaire urgentiste, à sa demande, afin de
+                                développer sa présence en ligne.</p>
+                        </div>
+                        <p class="panel-cmd">$ cat stack.txt</p>
+                        <ul class="panel-stack">
+                            <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                        </ul>
+                        <a href="https://urgence-veterinaire-mulhouse.fr/" class="contact-btn cyan panel-open"
+                            target="_blank"
+                            aria-label="Voir le projet Vet Emergency (nouvel onglet)" data-i18n-aria-label="vet_link"
+                            data-i18n="see_project">./Voir le projet -&gt;</a>
+                    </article>
+
+                    <article class="term-panel" role="tabpanel" id="panel-realms-end" aria-labelledby="tab-realms-end"
+                        hidden>
+                        <div class="panel-media"><img src="./assets/realms-end.webp"
+                                alt="Aperçu du projet Realm's End Survivor" data-i18n-alt="realms_end_alt"></div>
+                        <h3 class="green neon-green">Realm's End Survivor</h3>
+                        <p class="panel-meta" data-i18n="realms_end_meta">// projet école · Epitech</p>
+                        <p class="panel-cmd">$ cat README.md</p>
+                        <div class="panel-desc">
+                            <p data-i18n="realms_end_card_paragraph">Jeu 2D de survie en vue de dessus, dans un univers dark fantasy : le joueur affronte des
+                                vagues d'ennemis de plus en plus nombreuses, avec un boss toutes les 5 vagues. Développé
+                                en Java avec libGDX et Box2D ; les ennemis contournent les obstacles grâce à un flow
+                                field. Projet réalisé dans le cadre du cursus Epitech.</p>
+                        </div>
+                        <p class="panel-cmd">$ cat stack.txt</p>
+                        <ul class="panel-stack">
+                            <li>Java</li><li>libGDX</li><li>Box2D</li><li>Tiled</li><li>Gradle</li><li>JUnit 5</li>
+                        </ul>
+                        <a href="https://github.com/lsxand/2D_GAME" class="contact-btn cyan panel-open"
+                            target="_blank"
+                            aria-label="Voir le projet Realm's End Survivor (nouvel onglet)" data-i18n-aria-label="realms_end_link"
+                            data-i18n="see_project">./Voir le projet -&gt;</a>
+                    </article>
+
+                    <article class="term-panel" role="tabpanel" id="panel-popeye" aria-labelledby="tab-popeye" hidden>
+                        <div class="panel-media"><img src="./assets/popeye.svg" alt="Aperçu du projet Popeye" data-i18n-alt="popeye_alt"></div>
+                        <h3 class="green neon-green">Popeye</h3>
+                        <p class="panel-meta" data-i18n="popeye_meta">// projet école · Epitech · DevOps</p>
+                        <p class="panel-cmd">$ cat README.md</p>
+                        <div class="panel-desc">
+                            <p data-i18n="popeye_card_paragraph">Conteneurisation d'une application de sondage en microservices : vote (Python/Flask),
+                                worker (Java) et résultats en temps réel (Node.js/Express), reliés par Redis et
+                                PostgreSQL. Images Docker multi-étapes, orchestration avec Docker Compose (dev et prod),
+                                healthchecks et réseaux isolés. Projet DevOps réalisé dans le cadre du cursus Epitech.</p>
+                        </div>
+                        <p class="panel-cmd">$ cat stack.txt</p>
+                        <ul class="panel-stack">
+                            <li>Docker</li><li>Docker Compose</li><li>Redis</li><li>PostgreSQL</li><li>Python</li><li>Java</li><li>Node.js</li>
+                        </ul>
+                        <a href="https://github.com/lsxand/Popeye" class="contact-btn cyan panel-open"
+                            target="_blank"
+                            aria-label="Voir le projet Popeye (nouvel onglet)" data-i18n-aria-label="popeye_link"
+                            data-i18n="see_project">./Voir le projet -&gt;</a>
+                    </article>
+                </div>
+            </div>
+
+            <div class="term-status" aria-hidden="true">
+                <span class="status-mode">NORMAL</span>
+                <span class="status-path">~/projets/job_board</span>
+                <span class="status-hint" data-i18n="status_hint">↑↓ naviguer</span>
+                <span class="status-count">1/5</span>
+            </div>
+        </div>
     </section>
 
     <section id="path">
-        <h2 class="white neon-white" id="h2_path">Parcours/</h2>
+        <h2 class="white neon-white" data-i18n="h2_path">Parcours/</h2>
         <div class="path-structure">
-            <h3 class="green">Formations</h3>
+            <h3 class="green" data-i18n="h3_education">Formations</h3>
             <div class="path-content">
 
                 <article>
                     <p class="cyan years">2026 - 2029 / EPITECH</p>
-                    <p class="grey" id="epitech_2026_2029" id="epitech_2026_2029"> Pré-MSc, titre visé Architecte de
+                    <p class="grey" data-i18n="epitech_2026_2029"> Pré-MSc, titre visé Architecte de
                         Systèmes
                         d’Information (Bac+5).
                         Approche centrée sur la réalisation de projets concrets et sur l’autonomie.</p>
@@ -171,13 +311,13 @@
 
                 <article>
                     <p class="cyan years">2024 - 2026 / IMTS (INSTITUT MARIE-THÉRÈSE SOLACROUP)</p>
-                    <p class="grey neon-grey" id="imts_2024_2026">Formation aux métiers du numérique et obtention du
+                    <p class="grey neon-grey" data-i18n="imts_2024_2026">Formation aux métiers du numérique et obtention du
                         titre professionnel de Développeur Web et Web Mobile (DWWM) – RNCP niveau 5 (Bac+2).</p>
                 </article>
 
                 <article>
                     <p class="cyan years">2021 - 2022 / LYCÉE ALEXANDRE DUMAS</p>
-                    <p class="grey" id="man_2021_2022"> Mise à niveau (MAN) en Hôtellerie - Restauration, découverte de
+                    <p class="grey" data-i18n="man_2021_2022"> Mise à niveau (MAN) en Hôtellerie - Restauration, découverte de
                         la
                         gestion d'entreprise, cuisine de collectivité et de restauration,
                         ainsi que service à table.</p>
@@ -185,37 +325,37 @@
 
                 <article>
                     <p class="cyan years">2018 - 2021 / LYCÉE THÉODORE DECK</p>
-                    <p class="grey" id="bac_2018_2021">BAC Général, spécialités Mathématiques et NSI (Numérique et
+                    <p class="grey" data-i18n="bac_2018_2021">BAC Général, spécialités Mathématiques et NSI (Numérique et
                         Sciences
                         Informatique).</p>
                 </article>
             </div>
 
-            <h3 class="green" id="h2_experiences">Éxpériences</h3>
+            <h3 class="green" data-i18n="h3_experiences">Expériences</h3>
             <div class="path-content">
                 <article>
                     <p class="cyan years">2026 - OUMMAKIDS</p>
-                    <p class="grey" id="oummakids_exp_paragraph">Développement back-end en binôme d’une plateforme web
+                    <p class="grey" data-i18n="oummakids_exp_paragraph">Développement back-end en binôme d’une plateforme web
                         de
                         mise en relation entre parents et baby-sitters, lors d’un stage réalisé au sein d’une équipe de
                         trois développeurs, pour le compte d’un particulier basé à Paris.</p>
                 </article>
                 <article>
-                    <P class="cyan years">2025 - HÔTEL DU LAC</P>
-                    <p class="grey" id="lac_exp_paragraph">Service des petits-déjeuners en salle, préparation et
+                    <p class="cyan years">2025 - HÔTEL DU LAC</p>
+                    <p class="grey" data-i18n="lac_exp_paragraph">Service des petits-déjeuners en salle, préparation et
                         réassort du buffet, accueil et service des clients à table.</p>
                 </article>
                 <article>
                     <p class="cyan years">2024 - LA GRAPPE</p>
-                    <p class="grey" id="grappe_exp_paragraph"> Préparation des plats et des condiments, utilisation de
+                    <p class="grey" data-i18n="grappe_exp_paragraph"> Préparation des plats et des condiments, utilisation de
                         fours à haute température et entretien des
                         espaces de travail, des équipements et du matériel de cuisine, dans le respect des règles
                         d’hygiène et
                         de sécurité.</p>
                 </article>
                 <article>
-                    <p class="cyan years" id="versatile">2023 - 2024 POLYVALENT</p>
-                    <p class="grey" id="versatile_exp_paragraph">Missions d’intérim dans des secteurs variés :
+                    <p class="cyan years" data-i18n="versatile">2023 - 2024 POLYVALENT</p>
+                    <p class="grey" data-i18n="versatile_exp_paragraph">Missions d’intérim dans des secteurs variés :
                         industrie papetière (3MA), agroalimentaire et grande
                         distribution (Cora, Super U), production industrielle (Lisbeth), restauration rapide (Burger
                         King) et
@@ -223,7 +363,7 @@
                 </article>
                 <article>
                     <p class="cyan years">2023 - STARTLOC</p>
-                    <p class="grey" id="startloc_exp_paragraph">Prospection téléphonique, vente de contrats et suivi
+                    <p class="grey" data-i18n="startloc_exp_paragraph">Prospection téléphonique, vente de contrats et suivi
                         personnalisé des clients. Accompagnement et
                         formation à la prise en main du logiciel Zoho, afin de faciliter son utilisation.</p>
                 </article>
@@ -233,28 +373,28 @@
 
     <!-- regarder comment faire le graphique avec front, back, env, etc.. -->
     <section id="skills">
-        <h2 class="white neon-white" id="h2_skills">Compétences/</h2>
+        <h2 class="white neon-white" data-i18n="h2_skills">Compétences/</h2>
         <section class="skills-section">
             <article>
-                <h3 class="green" id="h3_soft_skills">Compétences_transverses</h3>
+                <h3 class="green" data-i18n="h3_soft_skills">Compétences_transverses</h3>
                 <div class="soft-skills-content">
-                    <p class="white neon-white" id="soft_skills_relationnal">Bon relationnel</p>
-                    <p class="white neon-white" id="soft_skills_open_mind">Ouvert d'esprit</p>
-                    <p class="white neon-white" id="soft_skills_curious">Curieux</p>
-                    <p class="white neon-white" id="soft_skills_learning_capacity">Capacité d'apprentissage</p>
-                    <p class="white neon-white" id="soft_skills_logic">Logique</p>
-                    <p class="white neon-white" id="soft_skills_team_spirit">Esprit d'équipe</p>
+                    <p class="white neon-white" data-i18n="soft_skills_relationnal">Bon relationnel</p>
+                    <p class="white neon-white" data-i18n="soft_skills_open_mind">Ouvert d'esprit</p>
+                    <p class="white neon-white" data-i18n="soft_skills_curious">Curieux</p>
+                    <p class="white neon-white" data-i18n="soft_skills_learning_capacity">Capacité d'apprentissage</p>
+                    <p class="white neon-white" data-i18n="soft_skills_logic">Logique</p>
+                    <p class="white neon-white" data-i18n="soft_skills_team_spirit">Esprit d'équipe</p>
                 </div>
             </article>
             <article class="cyan-hover">
-                <h3 class="green" id="h3_languages">Langues</h3>
+                <h3 class="green" data-i18n="h3_languages">Langues</h3>
                 <div class="soft-skills-languages">
-                    <p class="white neon-white" id="languages_french">Français - Natif</p>
-                    <p class="white neon-white" id="languages_english">Anglais - B1</p>
+                    <p class="white neon-white" data-i18n="languages_french">Français - Natif</p>
+                    <p class="white neon-white" data-i18n="languages_english">Anglais - B1</p>
                 </div>
             </article>
             <article class="cyan-hover">
-                <h3 class="green" id="h3_stacks">Technos</h3>
+                <h3 class="green" data-i18n="h3_stacks">Technos</h3>
                 <div class="stacks">
                     <p class="white neon-white">HTML</p>
                     <p class="white neon-white">CSS</p>
@@ -266,7 +406,7 @@
                 </div>
             </article>
             <article>
-                <h3 class="green" id="h3_framework">Frameworks &amp; SGBD</h3>
+                <h3 class="green" data-i18n="h3_framework">Frameworks &amp; SGBD</h3>
                 <div class="framework">
                     <p class="white neon-white">Symfony</p>
                     <p class="white neon-white">Prisma</p>
@@ -276,7 +416,7 @@
                 </div>
             </article>
             <article>
-                <h3 class="green" id="h3_tools">Outils</h3>
+                <h3 class="green" data-i18n="h3_tools">Outils</h3>
                 <div class="tools">
                     <p class="white neon-white">Docker</p>
                     <p class="white neon-white">Figma</p>
@@ -287,8 +427,8 @@
             </article>
             <article>
                 <h3 class="green">ANSSI</h3>
-                <div class="anscii">
-                    <p class="white, neon-white" id="mooc_cybersecurity">MOOC Cybersécurité SecNumAcadémie de l'ANSSI
+                <div class="anssi">
+                    <p class="white neon-white" data-i18n="mooc_cybersecurity">MOOC Cybersécurité SecNumAcadémie de l'ANSSI
                         (100%)</p>
                 </div>
             </article>
@@ -301,27 +441,27 @@
         <div class="contact-content">
             <form action="mailto:lucas.sand@epitech.eu">
                 <input type="email" name="email" placeholder="Email" id="email">
-                <input type="name" name="name" placeholder="Nom_complet">
-                <textarea name="project" placeholder="Votre_message" id="content-message"></textarea>
-                <button type="submit" class="btn-start-communication cyan  bg-black" id="start_communication">Démarrer
+                <input type="text" name="name" placeholder="Nom_complet" data-i18n-placeholder="name_placeholder">
+                <textarea name="project" placeholder="Votre_message" data-i18n-placeholder="message_placeholder" id="content-message"></textarea>
+                <button type="submit" class="btn-start-communication cyan  bg-black" data-i18n="start_communication">Démarrer
                     la communication</button>
             </form>
             <div class="contact-information">
                 <div>
-                    <img src="./assets/email_icon.png" alt="email icon">
+                    <img src="./assets/email_icon.png" alt="">
                     <p>Email</p>
                     <p>lucas.sand@epitech.eu</p>
                 </div>
                 <div>
-                    <img src="./assets/location_icon.png" alt="icon on a location map">
-                    <p id="location_footer">Localisation</p>
+                    <img src="./assets/location_icon.png" alt="">
+                    <p data-i18n="location_footer">Localisation</p>
                     <p>35000 Rennes, France</p>
                 </div>
             </div>
         </div>
     </section>
     <footer>
-        <p>© 2026 Lucas Sand – Tous droits réservés</p>
+        <p data-i18n="footer">© 2026 Lucas Sand – Tous droits réservés</p>
     </footer>
 </body>
 

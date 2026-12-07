@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Architecture Popeye : poll, redis, worker, postgres et result conteneurisés avec Docker Compose</title>
+  <defs>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="ridges" width="14" height="10" patternUnits="userSpaceOnUse">
+      <line x1="7" y1="0" x2="7" y2="10" stroke="#ffffff" stroke-opacity="0.07" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#00eeff"/>
+    </marker>
+    <marker id="arrow-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#FF4CFF"/>
+    </marker>
+    <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#b7ff00"/>
+    </marker>
+  </defs>
+
+  <rect width="800" height="450" fill="#0a0a0f"/>
+  <!-- grille de fond -->
+  <g stroke="#00eeff" stroke-opacity="0.06">
+    <path d="M0 50H800M0 100H800M0 150H800M0 200H800M0 250H800M0 300H800M0 350H800M0 400H800"/>
+    <path d="M50 0V450M100 0V450M150 0V450M200 0V450M250 0V450M300 0V450M350 0V450M400 0V450M450 0V450M500 0V450M550 0V450M600 0V450M650 0V450M700 0V450M750 0V450"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="800">
+    <text x="40" y="62" font-size="22" fill="#b7ff00">$ docker compose up -d<tspan fill="#00eeff"> ▌</tspan></text>
+
+    <!-- flux de données -->
+    <g stroke-width="2.5" fill="none" filter="url(#glow)">
+      <path d="M232 160H300" stroke="#00eeff" marker-end="url(#arrow-c)"/>
+      <path d="M492 160H560" stroke="#FF4CFF" marker-end="url(#arrow-m)"/>
+      <path d="M652 202V268" stroke="#b7ff00" marker-end="url(#arrow-g)"/>
+      <path d="M560 310H492" stroke="#FF4CFF" marker-end="url(#arrow-m)"/>
+    </g>
+    <g font-size="13" fill="#b4afaf">
+      <text x="266" y="148" text-anchor="middle">RPUSH</text>
+      <text x="526" y="148" text-anchor="middle">BLPOP</text>
+      <text x="664" y="240">UPSERT</text>
+      <text x="526" y="298" text-anchor="middle">SELECT</text>
+    </g>
+
+    <!-- conteneurs -->
+    <g stroke-width="2.5" filter="url(#glow)">
+      <rect x="52" y="118" width="180" height="84" fill="url(#ridges)" stroke="#00eeff"/>
+      <rect x="312" y="118" width="180" height="84" fill="url(#ridges)" stroke="#FF4CFF"/>
+      <rect x="572" y="118" width="180" height="84" fill="url(#ridges)" stroke="#b7ff00"/>
+      <rect x="572" y="268" width="180" height="84" fill="url(#ridges)" stroke="#FF4CFF"/>
+      <rect x="312" y="268" width="180" height="84" fill="url(#ridges)" stroke="#00eeff"/>
+    </g>
+    <!-- noms des services, centrés verticalement dans les conteneurs -->
+    <g font-size="22" text-anchor="middle" dominant-baseline="central">
+      <text x="142" y="160" fill="#00eeff">poll</text>
+      <text x="402" y="160" fill="#FF4CFF">redis</text>
+      <text x="662" y="160" fill="#b7ff00">worker</text>
+      <text x="662" y="310" fill="#FF4CFF">postgres</text>
+      <text x="402" y="310" fill="#00eeff">result</text>
+    </g>
+
+    <text x="40" y="410" font-size="17" fill="#b7ff00">✔ 5 conteneurs · healthchecks · réseaux isolés</text>
+  </g>
+</svg>

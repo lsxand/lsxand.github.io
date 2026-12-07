@@ -12,6 +12,7 @@
     --black-lighten: #1c1c1db4;
     --font-annexe: "Orbitron", sans-serif;
     --font-text: "Rajdhani", sans-serif;
+    --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
 }
 
 /* =====================================================
@@ -384,26 +385,158 @@ nav a.home {
     font-weight: 900;
 }
 
-.alternance-card {
+/* Encadré alternance « alternance.yml » : même univers que les projets, en plus sobre */
+.alt-card {
+    position: relative;
+    width: 100%;
+    max-width: 32rem;
+    margin: 1rem 0;
+    box-sizing: border-box;
     border: 1px solid var(--cyan-transparent);
-    border-radius: 5px;
-    margin: 1rem 0 1rem 0;
-    padding: 0 0.5rem 0 0.5rem;
-    span {
-        font-size: medium;
-    }
-    p {
-        color: var(--white);
-    }
-}
-.alternance-duration {
-    font-size: 2rem;
+    background: var(--black-lighten);
+    box-shadow: 0 0 18px 1px var(--cyan-transparent);
+    font-family: var(--font-mono);
+    font-weight: 400;
 }
 
-.alternance-status {
-    border: 1px solid var(--cyan-transparent);
-    width: 100%;
+/* neutralise les marges globales de p / li du site */
+.alt-card p,
+.alt-card h3 {
+    margin: 0;
+    line-height: 1.5;
 }
+
+/* ---------- Barre de fenêtre ---------- */
+
+.alt-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--cyan-transparent);
+    background: rgba(0, 238, 255, 0.06);
+
+    .term-dots i {
+        width: 0.55rem;
+        height: 0.55rem;
+    }
+}
+
+.alt-file {
+    color: var(--grey);
+    font-size: 0.75rem;
+}
+
+/* ---------- Contenu ---------- */
+
+.alt-title {
+    padding: 0.9rem 1rem 0.3rem;
+    color: var(--grey-transparent);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    text-transform: none;
+}
+
+.alt-conf {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem 1rem;
+    margin: 0;
+    padding: 0.4rem 1rem 1.1rem;
+
+    dt {
+        color: var(--cyan);
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+
+    dt::after {
+        content: ":";
+        color: var(--grey-transparent);
+    }
+
+    dd {
+        margin: 0;
+        color: var(--white);
+        font-family: var(--font-text);
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+}
+
+.alt-start {
+    color: var(--green) !important;
+    text-shadow: 0 0 8px var(--green);
+}
+
+.alt-big {
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--white);
+    text-shadow: 0 0 8px var(--white);
+}
+
+/* voyant vert qui pulse doucement */
+.alt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--cyan);
+
+    &::before {
+        content: "";
+        width: 0.55rem;
+        height: 0.55rem;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 6px var(--cyan);
+        animation: alt-pulse 2s ease-in-out infinite;
+    }
+}
+
+/* barre de rythme : 2 semaines école (1/3) / 4 semaines entreprise (2/3) */
+.alt-rhythm {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 3px;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    text-align: center;
+
+    span {
+        padding: 0.15rem 0;
+    }
+}
+
+.alt-rhythm-school {
+    border: 1px solid var(--cyan);
+    background: rgba(0, 238, 255, 0.12);
+    color: var(--cyan);
+}
+
+.alt-rhythm-company {
+    border: 1px solid var(--green);
+    background: rgba(183, 255, 0, 0.1);
+    color: var(--green);
+}
+
+@keyframes alt-pulse {
+    50% {
+        opacity: 0.35;
+        box-shadow: 0 0 14px var(--green);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alt-status::before {
+        animation: none;
+    }
+}
+
 /*  ################# SECTION ABOUT ################## */
 
 #about {
@@ -501,131 +634,427 @@ nav a.home {
 }
 
 /*  ################# SECTION PROJECTS ################## */
+/* Explorateur « terminal » : liste ls -la + aperçu du projet sélectionné (js/projects.js) */
+
 #projects {
-    padding: 2rem;
-
-    ul {
-        margin-top: 6rem;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        display: none;
-    }
+    padding: 2rem 1rem;
 }
 
+/* ---------- Fenêtre ---------- */
 
-.lf {
-    border: 2px solid var(--cyan-transparent);
-    display: flex;
-    justify-content: center;
-    border-radius: 15px;
-    min-width: 40%;
-    text-transform: uppercase;
-    padding: 0 1rem;
-    margin: 1rem;
-    font-size: 0.5rem;
-
-    p {
-        word-spacing: 0.5rem;
-    }
-
-    span {
-        color: var(--cyan);
-    }
-}
-
-.lf:hover {
-    transition: 2s 2px ease;
-    transform: translateY(-5px);
-    border: 3px solid var(--cyan);
-    box-shadow: 0 0 15px 1px var(--cyan);
-    border-radius: 15px;
-
-
-
-    p {
-        color: var(--white);
-    }
-
-    span {
-        -webkit-text-stroke: 1px var(--cyan);
-    }
-}
-
-
-.project-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    box-sizing: border-box;
+.term {
+    position: relative;
     margin-top: 2rem;
-
-    /* moitié de la zone de contenu de la section, alignée à droite */
-    right: 15rem;
-    width: calc((60% - 2 * var(--pad)) / 2);
-    max-height: calc(100% - 2rem);
-    overflow-y: auto;
-
-
-    padding: 1rem 1.2rem;
-    background-color: var(--black-lighten);
     border: 2px solid var(--cyan-transparent);
-    box-shadow: 0 0 15px 1px var(--cyan-transparent);
-    box-sizing: border-box;
+    background: var(--black-lighten);
+    box-shadow: 0 0 25px 2px var(--cyan-transparent), inset 0 0 40px rgba(0, 238, 255, 0.05);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--white);
+    overflow: hidden;
 
-
-    h3 {
-        margin: 0;
-        font-family: var(--font-annexe);
-        font-size: 1.2rem;
-        color: var(--green);
-        box-sizing: border-box;
-        padding: 0.5rem;
-
-    }
-
-    img {
-        width: 100%;
-        aspect-ratio: 21 / 9;
-        padding: 0;
-        object-fit: cover;
-        background: var(--black);
-        box-sizing: border-box;
-        padding: 0.5rem;
-
-
-    }
-
-    p {
-        margin: 0;
-        font-size: 1rem;
+    /* neutralise les marges globales de p / li du site */
+    p,
+    li {
+        margin-top: 0;
         line-height: 1.5;
-        color: var(--white);
-        box-sizing: border-box;
-        padding: 0.5rem;
-
-
-    }
-
-    .contact-btn {
-        align-self: flex-end;
-        padding: 0.4rem 1rem;
-        font-size: 0.9rem;
-        text-decoration: none;
-        min-width: 100%;
-        box-sizing: border-box;
-        text-align: center;
     }
 }
 
-.project-card:after {
+/* scanlines comme le reste du site */
+.term::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: repeating-linear-gradient(to bottom,
-            transparent 0 2px,
-            rgba(0, 0, 0, 0.214) 2px 3px);
+    background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.214) 2px 3px);
     pointer-events: none;
+}
+
+.term-bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--cyan-transparent);
+    background: rgba(0, 238, 255, 0.06);
+    font-size: 0.8rem;
+}
+
+.term-dots {
+    display: flex;
+    gap: 0.4rem;
+
+    i {
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: var(--magenta);
+        box-shadow: 0 0 6px var(--magenta);
+    }
+
+    i:nth-child(2) {
+        background: var(--green);
+        box-shadow: 0 0 6px var(--green);
+    }
+
+    i:nth-child(3) {
+        background: var(--cyan);
+        box-shadow: 0 0 6px var(--cyan);
+    }
+}
+
+.term-title {
+    flex: 1;
+    text-align: center;
+    color: var(--grey);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.term-pid {
+    color: var(--grey-transparent);
+}
+
+.term-cmd {
+    margin: 0;
+    padding: 1rem 1rem 0.5rem;
+    font-size: 0.9rem;
+}
+
+.term-caret {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 0.3em;
+    vertical-align: text-bottom;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+    animation: term-blink 1s steps(1) infinite;
+}
+
+/* ---------- Corps : liste + aperçu ---------- */
+
+.term-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.term-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--cyan-transparent);
+
+    button {
+        position: relative;
+        display: flex;
+        gap: 1rem;
+        width: 100%;
+        padding: 0.55rem 1rem 0.55rem 2rem;
+        border: 0;
+        background: transparent;
+        color: var(--grey);
+        font: inherit;
+        font-size: 0.85rem;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    button::before {
+        content: ">";
+        position: absolute;
+        left: 0.8rem;
+        color: var(--cyan);
+        opacity: 0;
+        transform: translateX(-0.4rem);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    button:hover {
+        color: var(--white);
+        background: rgba(0, 238, 255, 0.06);
+    }
+
+    button[aria-selected="true"] {
+        color: var(--white);
+        background: linear-gradient(90deg, var(--cyan-transparent), transparent);
+        box-shadow: inset 3px 0 0 var(--cyan);
+    }
+
+    button[aria-selected="true"]::before {
+        opacity: 1;
+        transform: none;
+    }
+
+    button:focus-visible {
+        outline: 1px dashed var(--cyan);
+        outline-offset: -3px;
+    }
+
+    .perm,
+    .date {
+        display: none;
+        color: var(--grey-transparent);
+    }
+
+    .term-total {
+        padding: 0.3rem 1rem 0.5rem 2rem;
+        color: var(--grey-transparent);
+        font-size: 0.85rem;
+    }
+
+    .name {
+        color: var(--cyan);
+        letter-spacing: 0.05em;
+    }
+
+    button[aria-selected="true"] .name {
+        text-shadow: 0 0 8px var(--cyan);
+    }
+}
+
+/* ---------- Panneau d'aperçu ---------- */
+
+.term-panels {
+    padding: 1rem;
+}
+
+.term-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    h3 {
+        margin: 0.5rem 0 0;
+        font-family: var(--font-annexe);
+        font-size: 1.3rem;
+    }
+
+    &.is-switching h3 {
+        animation: term-flicker 0.45s linear;
+    }
+}
+
+.term-panel[hidden] {
+    display: none;
+}
+
+.panel-media {
+    position: relative;
+    border: 1px solid var(--cyan-transparent);
+    background: var(--black);
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 4;
+        object-fit: contain;
+    }
+
+    /* cadre de « viseur » aux quatre coins */
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0.4rem;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            linear-gradient(var(--cyan), var(--cyan)) top left / 1rem 2px,
+            linear-gradient(var(--cyan), var(--cyan)) top left / 2px 1rem,
+            linear-gradient(var(--cyan), var(--cyan)) top right / 1rem 2px,
+            linear-gradient(var(--cyan), var(--cyan)) top right / 2px 1rem,
+            linear-gradient(var(--cyan), var(--cyan)) bottom left / 1rem 2px,
+            linear-gradient(var(--cyan), var(--cyan)) bottom left / 2px 1rem,
+            linear-gradient(var(--cyan), var(--cyan)) bottom right / 1rem 2px,
+            linear-gradient(var(--cyan), var(--cyan)) bottom right / 2px 1rem;
+        background-repeat: no-repeat;
+    }
+
+    /* scanlines plus marquées sur l'image */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.35) 2px 3px);
+    }
+}
+
+.is-switching .panel-media img {
+    animation: term-signal 0.6s ease-out;
+}
+
+.panel-meta {
+    margin: 0;
+    color: var(--grey);
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+.panel-cmd {
+    margin: 0.4rem 0 0;
+    color: var(--green);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.panel-desc {
+    position: relative;
+
+    p {
+        margin: 0;
+        font-family: var(--font-text);
+        font-size: 1.05rem;
+        font-weight: 900;
+        line-height: 1.5;
+    }
+
+    /* le vrai texte garde la place (et reste lu par les lecteurs d'écran)
+       pendant que la copie animée s'écrit par-dessus : aucun saut de mise en page */
+    p.is-typing {
+        color: transparent;
+    }
+
+    .panel-typed {
+        position: absolute;
+        inset: 0;
+        color: var(--white);
+    }
+
+    .panel-typed::after {
+        content: "";
+        display: inline-block;
+        width: 0.5em;
+        height: 1em;
+        margin-left: 0.15em;
+        vertical-align: text-bottom;
+        background: var(--green);
+        animation: term-blink 0.8s steps(1) infinite;
+    }
+}
+
+.panel-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 0.15rem 0.55rem;
+        border: 1px solid var(--magenta-transparent);
+        background: rgba(255, 76, 255, 0.08);
+        color: var(--magenta);
+        font-size: 1rem;
+    }
+
+    li::before {
+        content: "--";
+        color: var(--grey-transparent);
+    }
+}
+
+/* bouton « ./Voir le projet -> » (sélecteur renforcé : le .contact-btn desktop l'aligne sinon à droite) */
+.term-panel .panel-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    align-self: flex-end;
+    margin-top: 0.6rem;
+    padding: 0.45rem 1.2rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-transform: none;
+    text-decoration: none;
+    text-shadow: 0 0 8px var(--cyan);
+    box-shadow: 0 0 10px var(--cyan-transparent);
+}
+
+/* ---------- Barre d'état (façon vim) ---------- */
+
+.term-status {
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid var(--cyan-transparent);
+    font-size: 0.75rem;
+
+    span {
+        padding: 0.3rem 0.8rem;
+    }
+
+    .status-mode {
+        background: var(--green);
+        color: var(--black);
+        font-weight: 700;
+    }
+
+    .status-path {
+        flex: 1;
+        color: var(--cyan);
+        background: rgba(0, 238, 255, 0.06);
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .status-hint {
+        display: none;
+        color: var(--grey);
+    }
+
+    .status-count {
+        background: var(--cyan-transparent);
+        color: var(--white);
+    }
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes term-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes term-flicker {
+    0%, 30%, 60% {
+        opacity: 0.2;
+    }
+
+    15%, 45%, 100% {
+        opacity: 1;
+    }
+}
+
+/* l'image « capte le signal » : léger flou et décalage RVB qui se résorbent, sans clignotement */
+@keyframes term-signal {
+    0% {
+        opacity: 0;
+        filter: blur(3px) brightness(1.4) drop-shadow(4px 0 var(--magenta-transparent)) drop-shadow(-4px 0 var(--cyan-transparent));
+    }
+
+    60% {
+        opacity: 1;
+        filter: blur(0) brightness(1.1) drop-shadow(1px 0 var(--magenta-transparent)) drop-shadow(-1px 0 var(--cyan-transparent));
+    }
+
+    100% {
+        opacity: 1;
+        filter: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .term-caret,
+    .panel-desc .panel-typed::after,
+    .term-panel.is-switching h3,
+    .is-switching .panel-media img {
+        animation: none;
+    }
 }
 
 
@@ -661,7 +1090,7 @@ nav a.home {
 .stacks,
 .framework,
 .tools,
-.anscii {
+.anssi {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -685,7 +1114,7 @@ nav a.home {
 /* Pastilles cyan */
 .soft-skills-languages p,
 .stacks p,
-.anscii p {
+.anssi p {
     border: 1px solid var(--cyan);
     box-shadow: inset 0 0 10px #00eeff5c;
     background: rgba(0, 234, 255, 0.113);
@@ -995,15 +1424,17 @@ nav a.home {
         }
     }
 
-    #projects {
-        ul {
-            flex-wrap: wrap;
-            display: inline-flex;
+    /* projets : colonnes ls -l et aide clavier */
+    .term-list {
+
+        .perm,
+        .date {
+            display: inline;
         }
     }
 
-    .lf {
-        margin-left: 10rem;
+    .term-status .status-hint {
+        display: inline;
     }
 
     #skills .skills-section {
@@ -1043,88 +1474,20 @@ nav a.home {
         }
     }
 
-    #projects {
-        position: relative;
-        --pad: 3rem;
-        /* ul {
-
-        } */
+    /* projets : liste à gauche, aperçu à droite */
+    .term-body {
+        flex-direction: row;
+        min-height: 34rem;
     }
 
-
-    .project-card {
-        /* moitié de la zone de contenu de la section, alignée à droite */
-        position: absolute;
-        top: 50%;
-        z-index: 400;
-        opacity: 0;
-        right: 25rem;
-        visibility: hidden;
-        transform: translate(2rem, -50%);
-        transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s linear 10s;
-        pointer-events: none;
-        width: calc((50% - 2 * var(--pad)) / 2);
-        box-sizing: border-box;
-        padding: 1rem 1.2rem;
-        background-color: var(--black-lighten);
-
-        h3 {
-            margin: 0;
-            font-family: var(--font-annexe);
-            font-size: 1.2rem;
-            color: var(--green);
-            box-sizing: border-box;
-
-        }
-
-        img {
-            width: 100%;
-            aspect-ratio: 21 / 9;
-            padding: 1rem 0;
-            object-fit: cover;
-            /* background: var(--black-lighten); */
-            box-sizing: border-box;
-
-        }
-
-        p {
-            margin: 0;
-            font-size: 1rem;
-            line-height: 1.5;
-            color: var(--white);
-        }
-
-        h3,
-        p {
-            padding: 1rem 1.2rem;
-        }
-
-        .contact-btn {
-            align-self: center;
-            padding: 0.4rem 1rem;
-            min-width: 100%;
-            font-size: 1rem;
-            text-decoration: none;
-        }
+    .term-list {
+        flex: 0 0 40%;
+        border-bottom: 0;
+        border-right: 1px dashed var(--cyan-transparent);
     }
 
-    .project-card:after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: repeating-linear-gradient(to bottom,
-                transparent 0 2px,
-                rgba(0, 0, 0, 0.214) 2px 3px);
-        pointer-events: none;
-    }
-
-
-    .project-card.is-active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translate(0, -50%);
-        transition-delay: 0s;
-
+    .term-panels {
+        flex: 1;
+        padding: 1rem 1.5rem 1.5rem;
     }
 }

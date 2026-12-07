@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t">
+  <title id="t">Vet Emergency : empreinte de patte dans un cercle et tracé de rythme cardiaque</title>
+  <defs>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="800" height="450" fill="#0a0a0f"/>
+
+  <!-- tracé de rythme cardiaque, de part et d'autre du cercle -->
+  <g fill="none" stroke="#b7ff00" stroke-width="3" stroke-linejoin="round" filter="url(#glow)">
+    <polyline points="30,225 120,225 140,205 155,245 175,150 195,295 212,215 225,225 265,225"/>
+    <polyline points="535,225 575,225 595,205 610,245 630,150 650,295 667,215 680,225 770,225"/>
+  </g>
+
+  <!-- cercle -->
+  <circle cx="400" cy="225" r="130" fill="none" stroke="#00eeff" stroke-width="4" filter="url(#glow)"/>
+  <circle cx="400" cy="225" r="112" fill="none" stroke="#00eeff" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <!-- empreinte de patte -->
+  <g fill="none" stroke="#FF4CFF" stroke-width="4" filter="url(#glow)">
+    <path d="M400 222 C440 222 468 262 458 284 C450 302 428 296 400 296 C372 296 350 302 342 284 C332 262 360 222 400 222 Z"/>
+    <ellipse cx="340" cy="200" rx="17" ry="23" transform="rotate(-25 340 200)"/>
+    <ellipse cx="378" cy="168" rx="17" ry="24" transform="rotate(-8 378 168)"/>
+    <ellipse cx="422" cy="168" rx="17" ry="24" transform="rotate(8 422 168)"/>
+    <ellipse cx="460" cy="200" rx="17" ry="23" transform="rotate(25 460 200)"/>
+  </g>
+</svg>
